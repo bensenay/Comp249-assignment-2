@@ -1,4 +1,4 @@
-# SmartTravel Pro — Assignment 2
+# Assignment 2
 **COMP249 Winter 2026 | Written by Benjamin Senay | 40341705**
 
 ---

@@ -11,8 +11,7 @@ import travel.Transportation;
 import travel.Accommodation;
 import exceptions.DuplicateEmailException;
 import exceptions.EntityNotFoundException;
-import exceptions.InvalidClientDataException;
-import exceptions.InvalidTripDataException;
+
 import persistence.ClientFileManager;
 import persistence.TransportFileManager;
 import persistence.AccommodationFileManager;
@@ -21,15 +20,15 @@ import persistence.ErrorLogger;
 
 import java.io.IOException;
 
-// SmartTravelService — the brain of the whole operation.
-// Maintains 4 partially-filled arrays (clients, trips, accommodations, transportations),
-// handles all business logic (adding, finding, validating), and coordinates the file managers.
+//smartTravelService ; the brain of the whole operation.
+//maintains 4 partially-filled arrays (clients, trips, accommodations, transportations),
+//handles all business logic (adding, finding, validating), and coordinates the file managers.
 //
-// Why a service class? It separates business logic from the UI (Driver) and persistence (file managers),
-// which is the whole point of "separation of concerns" in OOP.
+//why a service class? It separates business logic from the UI (Driver) and persistence (file managers),
+
 public class SmartTravelService {
 
-    // capacity constants — spec says these exact sizes
+    // capacity constants 
     private static final int MAX_CLIENTS        = 100;
     private static final int MAX_TRIPS          = 200;
     private static final int MAX_ACCOMMODATIONS = 50;

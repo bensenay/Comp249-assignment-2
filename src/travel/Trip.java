@@ -8,8 +8,8 @@ package travel;
 import client.Client;
 import exceptions.InvalidTripDataException;
 
-// Trip — links a client to a destination, with optional transportation and accommodation.
-// A2: added validation (price ≥ $100, duration 1-20 days, trip ID format),
+//Trip: links a client to a destination, with optional transportation and accommodation.
+//for A2: added validation (price ≥ $100, duration 1-20 days, trip ID format),
 //     explicit clientId field (needed by dashboard + CSV),
 //     accommodationId/transportationId strings (needed for CSV save/load),
 //     and a loading constructor that accepts a fixed trip ID.
@@ -67,7 +67,7 @@ public class Trip {
         this.accommodationId = (accommodation != null) ? accommodation.getAccommodationId() : "";
     }
 
-    // loading constructor — used by TripFileManager to restore a specific ID from CSV.
+    // loading constructor,used by TripFileManager to restore a specific ID from CSV.
     // All string IDs are passed in; object references get resolved by SmartTravelService afterwards.
     public Trip(String fixedTripId, String destination, int durationInDays, double basePrice,
                 String clientId, String transportationId, String accommodationId)
@@ -94,7 +94,7 @@ public class Trip {
         }
     }
 
-    // copy constructor — new ID, same data (object refs shared, not deep-copied here)
+    // copy constructor — new ID same data (object refs shared, not deep-copied here)
     public Trip(Trip other) throws InvalidTripDataException {
         this.tripId = generateTripId();
         this.destination = other.destination;
@@ -110,7 +110,7 @@ public class Trip {
 
     // ---------- validation helpers ----------
 
-    // trip ID must start with 'T' followed by digits — e.g. T2001, not X6008
+    //trip ID must start with T followed by digits
     private static void validateTripId(String id) throws InvalidTripDataException {
         if (id == null || id.length() < 2 || id.charAt(0) != 'T')
             throw new InvalidTripDataException("Trip Error: Invalid tripId: " + id);
@@ -120,7 +120,7 @@ public class Trip {
         }
     }
 
-    // base price must be at least $100, and duration must be between 1 and 20 days
+    //base price must be at least $100, and duration must be between 1 and 20 days
     private static void validateTripData(String id, double price, int days)
             throws InvalidTripDataException {
         if (price < 100.0)

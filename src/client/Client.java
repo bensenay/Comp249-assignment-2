@@ -6,7 +6,6 @@
 package client;
 
 import exceptions.InvalidClientDataException;
-import exceptions.DuplicateEmailException;
 
 // Client class — represents a travel agency customer.
 // A2 additions: input validation via InvalidClientDataException, 

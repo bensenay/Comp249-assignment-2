@@ -6,7 +6,6 @@
 package persistence;
 
 import client.Client;
-import exceptions.DuplicateEmailException;
 import exceptions.InvalidClientDataException;
 
 import java.io.File;
